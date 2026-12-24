@@ -32,7 +32,7 @@ class IdentityClientTest {
     private static final String IDENTITY_REF = "MUZAN1234";
     private static final String NAME = "Artemas";
     private static final String SURNAME = "Muzanenhamo";
-    private static final String BIRTH_DATE = "28/03/1990";
+    private static final String BIRTH_DATE = "21/01/1990";
     private static final String VILLAGE_OF_ORIGIN = "Mashayamombe";
     private static final String PLACE_OF_BIRTH = "Harare";
     private static final String DATE_OF_ISSUE = "22/01/2018";

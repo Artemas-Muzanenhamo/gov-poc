@@ -25,7 +25,7 @@ class PatientServiceUnitTest {
     private static final String IDENTITY_REF = "MUZAN123";
     private static final String NAME = "Artemas";
     private static final String SURNAME = "Thomas";
-    private static final LocalDate DATE_OF_BIRTH = LocalDate.of(1990, 3, 28);
+    private static final LocalDate DATE_OF_BIRTH = LocalDate.of(1990, 4, 21);
     private static final String ADDRESS = "123 Rock Street, London, W1 7XX";
     private PatientServiceImpl patientServiceImpl;
 

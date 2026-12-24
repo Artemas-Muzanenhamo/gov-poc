@@ -27,7 +27,7 @@ class PatientEndpointTest {
     private static final String IDENTITY_REF = "MUZAN123";
     private static final String NAME = "Artemas";
     private static final String SURNAME = "Muzanenhamo";
-    private static final LocalDate DATE_OF_BIRTH = LocalDate.of(1990, 3, 28);
+    private static final LocalDate DATE_OF_BIRTH = LocalDate.of(1991, 4, 30);
     private static final String ADDRESS = "68 Jeremy Street, London, W1 7AA";
     private final Patient patient1 = new Patient(IDENTITY_REF, NAME, SURNAME, DATE_OF_BIRTH, ADDRESS);
     private final Patient patient2 = new Patient(IDENTITY_REF, NAME, SURNAME, DATE_OF_BIRTH, ADDRESS);
