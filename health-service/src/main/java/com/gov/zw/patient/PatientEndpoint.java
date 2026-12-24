@@ -13,7 +13,7 @@ import static org.springframework.web.reactive.function.server.RouterFunctions.r
 public class PatientEndpoint {
 
     private static final String PATIENTS_PATH = "/patients";
-    private static final String PATIENT_BY_ID_PATH = "/patients/{id}";
+    private static final String ID = "/{id}";
 
     @Bean
     RouterFunction<ServerResponse> patientRoutes(PatientHandler patientHandler) {
@@ -21,7 +21,7 @@ public class PatientEndpoint {
                 GET(PATIENTS_PATH),
                 patientHandler::listAllPatients
         ).andRoute(
-                GET(PATIENT_BY_ID_PATH),
+                GET(PATIENTS_PATH + ID),
                 patientHandler::getPatient
         ).andRoute(
                 PUT(PATIENTS_PATH).and(contentType(APPLICATION_JSON).and(accept(APPLICATION_JSON))),
@@ -30,7 +30,7 @@ public class PatientEndpoint {
                 POST(PATIENTS_PATH).and(contentType(APPLICATION_JSON).and(accept(APPLICATION_JSON))),
                 patientHandler::updatePatient
         ).andRoute(
-                DELETE(PATIENT_BY_ID_PATH),
+                DELETE(PATIENTS_PATH + ID),
                 patientHandler::deletePatient
         );
     }

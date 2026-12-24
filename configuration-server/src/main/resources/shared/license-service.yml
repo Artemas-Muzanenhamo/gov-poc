@@ -8,9 +8,10 @@ spring:
 ---
 
 spring:
-  profiles:
-    active:
-      - docker
+  config:
+    activate:
+      on-profile:
+        - docker
   data:
     mongodb:
       host: host.docker.internal
@@ -22,11 +23,18 @@ eureka:
   client:
     service-url:
       defaultZone: http://discovery-server:8761/eureka
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
 
 ---
 
 spring:
-  profiles: dev
+  config:
+    activate:
+      on-profile: dev
   data:
     mongodb:
       host: localhost
@@ -38,3 +46,12 @@ eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka
+  instance:
+    prefer-ip-address: false
+    hostname: localhost
+    instance-id: ${spring.application.name}:${eureka.instance.hostname}:${server.port}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
