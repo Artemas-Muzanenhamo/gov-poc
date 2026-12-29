@@ -64,19 +64,17 @@ services:
     container_name: health-service
     ports:
       - "8082:8082"
-    restart: always
+    restart: on-failure
     depends_on:
       - configuration-server
       - gateway
       - discovery-server
     environment:
       SPRING_PROFILES_ACTIVE: docker
-      SPRING_DATA_MONGODB_HOST: host.docker.internal
-      SPRING_DATA_MONGODB_PORT: 27017
+      SPRING_DATA_MONGODB_URI: mongodb://host.docker.internal:27017/health-service-db
       SPRING_DATA_MONGODB_DATABASE: health-service-db
     extra_hosts:
       - "host.docker.internal:host-gateway"
-# TODO: Get containers to build sequentially.
 
 volumes:
   mongo-data:
