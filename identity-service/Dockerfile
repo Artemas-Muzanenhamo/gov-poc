@@ -1,4 +1,4 @@
-FROM amazoncorretto:17.0.20-al2-native-jdk AS identity-service
+FROM amazoncorretto:21-al2023-headless AS identity-service
 # copy JAR into image
 COPY build/libs/identity-service-*.jar /identity-service.jar
 # expose port

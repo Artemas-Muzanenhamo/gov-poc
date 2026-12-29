@@ -1,4 +1,4 @@
-FROM amazoncorretto:17.0.20-al2-native-jdk AS health-service
+FROM amazoncorretto:21-al2023-headless AS health-service
 # copy JAR into image
 COPY build/libs/health-service-*.jar /health-service.jar
 # expose port
