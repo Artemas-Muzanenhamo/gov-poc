@@ -122,7 +122,7 @@ class PatientEndpointTest {
     void deletePatient() {
         client
                 .delete()
-                .uri(PATIENT_URL)
+                .uri(format(PATIENT_URL, patient1.identityRef()))
                 .exchange()
                 .expectStatus()
                 .isOk();
