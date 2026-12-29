@@ -14,9 +14,7 @@ spring:
         - docker
   data:
     mongodb:
-      host: host.docker.internal
-      port: 27017
-      database: health-service-db
+      uri: mongodb://host.docker.internal:27017/health-service-db
 server:
   port: 8082
 eureka:
