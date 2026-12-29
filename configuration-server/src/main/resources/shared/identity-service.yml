@@ -23,6 +23,10 @@ eureka:
   client:
     service-url:
       defaultZone: http://discovery-server:8761/eureka
+  instance:
+    prefer-ip-address: false
+    hostname: localhost
+    instance-id: ${spring.application.name}:${eureka.instance.hostname}:${server.port}
 management:
   endpoints:
     web:

@@ -1,21 +1,17 @@
 spring:
   config:
     activate:
-      on-profile: docker
+      on-profile:
+        - docker
   application:
     name: health-service
-  #  TODO: We need to user cloud config. Check Identity-Service
   cloud:
-    service-registry:
-      auto-registration:
-        fail-fast: true
-    discovery:
-      client:
-        simple:
-          local:
-            uri: http://localhost:8888
-    inetutils:
-      default-hostname: http://configuration-server:8888
+    config:
+      uri: http://configuration-server:8888
+      fail-fast: true
+  data:
+    rest:
+      base-path: /search-id
 
 ---
 
