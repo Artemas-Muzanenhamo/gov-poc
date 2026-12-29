@@ -74,14 +74,14 @@ class IdentityClientTest {
                 new Identity(ID, IDENTITY_REF, NAME, SURNAME,
                         BIRTH_DATE, VILLAGE_OF_ORIGIN,
                         PLACE_OF_BIRTH, DATE_OF_ISSUE);
-        assertThat(identity.getId()).isEqualTo(expectedIdentity.getId());
-        assertThat(identity.getIdentityRef()).isEqualTo(expectedIdentity.getIdentityRef());
-        assertThat(identity.getName()).isEqualTo(expectedIdentity.getName());
-        assertThat(identity.getSurname()).isEqualTo(expectedIdentity.getSurname());
-        assertThat(identity.getBirthDate()).isEqualTo(expectedIdentity.getBirthDate());
-        assertThat(identity.getVillageOfOrigin()).isEqualTo(expectedIdentity.getVillageOfOrigin());
-        assertThat(identity.getPlaceOfBirth()).isEqualTo(expectedIdentity.getPlaceOfBirth());
-        assertThat(identity.getDateOfIssue()).isEqualTo(expectedIdentity.getDateOfIssue());
+        assertThat(identity.id()).isEqualTo(expectedIdentity.id());
+        assertThat(identity.identityRef()).isEqualTo(expectedIdentity.identityRef());
+        assertThat(identity.name()).isEqualTo(expectedIdentity.name());
+        assertThat(identity.surname()).isEqualTo(expectedIdentity.surname());
+        assertThat(identity.birthDate()).isEqualTo(expectedIdentity.birthDate());
+        assertThat(identity.villageOfOrigin()).isEqualTo(expectedIdentity.villageOfOrigin());
+        assertThat(identity.placeOfBirth()).isEqualTo(expectedIdentity.placeOfBirth());
+        assertThat(identity.dateOfIssue()).isEqualTo(expectedIdentity.dateOfIssue());
         assertThat(identity).isEqualTo(expectedIdentity).hasSameHashCodeAs(expectedIdentity);
     }
 
