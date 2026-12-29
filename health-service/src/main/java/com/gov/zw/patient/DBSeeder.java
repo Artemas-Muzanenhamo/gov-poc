@@ -1,7 +1,7 @@
 package com.gov.zw.patient;
 
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
@@ -10,13 +10,17 @@ import reactor.core.publisher.Flux;
 import java.time.LocalDate;
 import java.util.List;
 
-@Slf4j
 @Component
 @Profile({"dev", "docker"}) // Prevents wiping data in production
-@RequiredArgsConstructor
 public class DBSeeder implements CommandLineRunner {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(DBSeeder.class);
+
     private final PatientRepository patientRepository;
+
+    public DBSeeder(PatientRepository patientRepository) {
+        this.patientRepository = patientRepository;
+    }
 
     @Override
     public void run(String... args) {
@@ -34,8 +38,8 @@ public class DBSeeder implements CommandLineRunner {
 
         patientRepository.deleteAll()
                 .thenMany(patientRepository.saveAll(Flux.fromIterable(patients)))
-                .doOnNext(saved -> log.info("Seeded patient: {} {}", saved.name(), saved.surname()))
-                .doOnError(error -> log.error("Failed to seed patient database", error))
+                .doOnNext(saved -> LOGGER.info("Seeded patient: {} {}", saved.name(), saved.surname()))
+                .doOnError(error -> LOGGER.error("Failed to seed patient database", error))
                 .blockLast();
     }
 }
