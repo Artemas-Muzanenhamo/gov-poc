@@ -4,18 +4,24 @@ services:
     container_name: configuration-server
     ports:
       - "8888:8888"
+    environment:
+      - SPRING_PROFILES_ACTIVE=native
     restart: always
   discovery-server:
     build: ./discovery-server
     container_name: discovery-server
     ports:
       - "8761:8761"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
     restart: always
   gateway:
     build: ./gateway
     container_name: gateway
     ports:
       - "9999:9999"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
     restart: always
     depends_on:
       - configuration-server
@@ -30,6 +36,7 @@ services:
       - gateway
       - discovery-server
     environment:
+      SPRING_PROFILES_ACTIVE: docker
       SPRING_DATA_MONGODB_HOST: host.docker.internal
       SPRING_DATA_MONGODB_PORT: 27017
       SPRING_DATA_MONGODB_DATABASE: identity-service-db
@@ -46,6 +53,7 @@ services:
       - gateway
       - discovery-server
     environment:
+      SPRING_PROFILES_ACTIVE: docker
       SPRING_DATA_MONGODB_HOST: host.docker.internal
       SPRING_DATA_MONGODB_PORT: 27017
       SPRING_DATA_MONGODB_DATABASE: license-service-db
@@ -62,6 +70,7 @@ services:
       - gateway
       - discovery-server
     environment:
+      SPRING_PROFILES_ACTIVE: docker
       SPRING_DATA_MONGODB_HOST: host.docker.internal
       SPRING_DATA_MONGODB_PORT: 27017
       SPRING_DATA_MONGODB_DATABASE: health-service-db

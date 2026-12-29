@@ -22,6 +22,7 @@ COMPOSE="$DOCKER_CMD compose -f $COMPOSE_FILE"
 
 case "$1" in
   up)
+    ./gradlew -x test build
     $COMPOSE up -d
     ;;
   down)
